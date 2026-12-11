@@ -11,7 +11,11 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 199  # gate limit from RULES.txt
+
+
 def main() -> None:
+    assert len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars, gate is {MAX_CHARS}"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
         target = Path(output_dir)
